@@ -147,5 +147,32 @@
   </div>
   <div class="container footer-bottom"><span>© <span id="year"></span> Maison Digitale. <span data-i18n="rights">Tous droits réservés.</span></span><span data-i18n="footerLocation">Maroc · International</span></div>
 </footer>
+  <script>
+(function () {
+  const endpoint = "https://script.google.com/macros/s/AKfycbzKbFLxEVjq_Weuv7ZbVGoNcum7HYOah_oOJX0QmoDx_L2mCm4q5cIBds6EQbiUJ-7zqw/exec";
+
+  let visitorId = localStorage.getItem("md_visitor_id");
+
+  if (!visitorId) {
+    visitorId = "v-" + Math.random().toString(36).slice(2) + Date.now();
+    localStorage.setItem("md_visitor_id", visitorId);
+  }
+
+  fetch(endpoint, {
+    method: "POST",
+    mode: "no-cors",
+    headers: {
+      "Content-Type": "text/plain;charset=UTF-8"
+    },
+    body: JSON.stringify({
+      type: "visit",
+      visitorId: visitorId,
+      page: location.pathname,
+      language: document.documentElement.lang || "fr",
+      referrer: document.referrer
+    })
+  });
+})();
+</script>
 </body>
 </html>
